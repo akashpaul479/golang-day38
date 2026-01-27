@@ -23,6 +23,7 @@ func (a *HybridHandler) UpdateEmployeeHandler(w http.ResponseWriter, r *http.Req
 	}
 	if err := ValidateEmplloyee(employees); err != nil {
 		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
 		json.NewEncoder(w).Encode(map[string]string{"err": err.Error()})
 		return
 	}
@@ -66,6 +67,7 @@ func (a *HybridHandler) UpdateStudentHandler(w http.ResponseWriter, r *http.Requ
 	}
 	if err := ValidateStudent(students); err != nil {
 		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
 		json.NewEncoder(w).Encode(map[string]string{"err": err.Error()})
 		return
 	}

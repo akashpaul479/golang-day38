@@ -17,6 +17,7 @@ func (a *HybridHandler) GetEmployeeHandler(w http.ResponseWriter, r *http.Reques
 	vars := mux.Vars(r)
 	id := vars["id"]
 
+	// LOG read action
 	go LogActivity("GET_EMPLOYEE", "system")
 
 	value, err := a.Redis.Client.Get(a.Ctx, id).Result()
@@ -37,13 +38,13 @@ func (a *HybridHandler) GetEmployeeHandler(w http.ResponseWriter, r *http.Reques
 	}
 	jsonData, err := json.Marshal(employee)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 	go a.Redis.Client.Set(a.Ctx, id, jsonData, 10*time.Second)
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(employee)
+	w.Write(jsonData)
 }
 
 // Get student handler
@@ -51,6 +52,7 @@ func (a *HybridHandler) GetStudentHandler(w http.ResponseWriter, r *http.Request
 	vars := mux.Vars(r)
 	id := vars["id"]
 
+	// LOG read action
 	go LogActivity("GET_STUDENT", "system")
 
 	value, err := a.Redis.Client.Get(a.Ctx, id).Result()
